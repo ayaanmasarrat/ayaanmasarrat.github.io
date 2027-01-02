@@ -149,7 +149,7 @@ export default function QuasarCaseStudy() {
         <div className="overview">
           <div><small>Okaloosa County, Florida</small>
             <h2>Quasar</h2>
-            <p>Isaac Berg and I built a prototype that combined county parcel boundaries, terrain and archived rainfall forecasts. LinuxONE hosted the API that served the data and exposure estimates behind the map.</p>
+            <p>For the IBM Z Datathon, our team of five built a prototype that combined county parcel boundaries, terrain and archived rainfall forecasts. I was responsible for how we stored parcel data on IBM LinuxONE and how the application retrieved it. The API on LinuxONE served the parcel data and exposure estimates behind the map.</p>
           </div>
           <svg viewBox="0 0 350 246" role="img" aria-label="Conceptual wireframe of a hilly landscape with a marked sample point">
             <Landscape />

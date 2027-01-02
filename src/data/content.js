@@ -212,7 +212,7 @@ export const homeSupportingProjects = [
     tags: ["IBM Z Datathon", "LinuxONE", "Python"],
     studies: [{ href: "/projects/quasar", label: "Explore Quasar" }],
     links: quasarLinks,
-    summary: "Isaac Berg and I built a map of flood exposure in Okaloosa County, Florida. IBM LinuxONE served the parcel data and exposure estimates. I updated the terrain checks and wrote an alternative Python scoring function.",
+    summary: "For the IBM Z Datathon, our team of five built a map of flood exposure in Okaloosa County, Florida. I was responsible for how we stored and accessed parcel data on IBM LinuxONE. I also updated the terrain checks and wrote an alternative Python scoring function.",
   },
   {
     id: "client-analytics",
