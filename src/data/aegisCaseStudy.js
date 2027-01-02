@@ -8,12 +8,16 @@ export const aegisCaseStudy = {
   headline: "Testing whether a firewall does what its policy says.",
   kicker: "Engineering case study",
   intro:
-    "An isolated Linux lab that separates employee, server, and guest networks behind one nftables firewall. Controlled probes test firewall behavior, while an offline Python analyzer checks which rule makes each decision.",
+    "I built Aegis to see what working in cybersecurity might feel like. In an isolated Ubuntu lab, I put three networks behind one nftables firewall and tested which connections got through. Then I wrote a Python analyzer to check which rule made each decision.",
+  setup:
+    "I was new to VirtualBox, and my first challenge was getting Ubuntu to start. I had to work through the virtual machine settings before I could even begin testing the firewall.",
+  takeaway:
+    "The most rewarding part was getting past those setbacks and finishing the lab on time. I learned to narrow down one problem at a time and keep track of what I could verify. That mattered when a probe timed out and I couldn’t establish why.",
   ownershipLead:
     "I built this independently, set the requirements, ran the isolated Ubuntu tests, and checked the recorded results. AI tools assisted with implementation and review.",
   repo,
   resultsNote:
-    "Recorded Ubuntu VM evidence. The first run recorded 30 passes and one probe error.",
+    "The first VM run had 30 passes and one probe error. All 31 scenarios passed in each of the next two runs.",
   primaryResults: [
     {
       value: "31/31",
@@ -86,7 +90,7 @@ export const aegisCaseStudy = {
   spoofScope:
     "Runtime spoof probes originated only from the employee zone. Server and guest anti-spoofing controls received static structural checks.",
   validationIntro:
-    "Runtime probes, static analyzer results, and offline unit tests are separate evidence.",
+    "I checked the running firewall, the exported policy, and the analyzer itself separately. Each test answered a different question.",
   scenarioBreakdown:
     "The 31 runtime scenarios are 28 traffic probes, two policy snapshot comparisons, and one IPv6 forwarding configuration check.",
   firstRun:

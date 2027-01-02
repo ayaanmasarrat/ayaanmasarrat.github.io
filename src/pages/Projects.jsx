@@ -1,61 +1,48 @@
 import { Link } from "react-router-dom"
 import { projects } from "../data/content"
 import SectionHeader from "../components/SectionHeader"
-import { Reveal } from "../components/Reveal"
-import { ArrowUpRight } from "../components/Icons"
+import { ArrowRight, ArrowUpRight } from "../components/Icons"
+import { NetworkPolicy, Reporting, Notebook, Terrain } from "../components/ProjectFigures"
+
+const figures = { aegis: NetworkPolicy, reporting: Reporting, notebook: Notebook, quasar: Terrain }
 
 export default function Projects() {
   return (
-    <section className="section">
-      <div className="container">
-        <SectionHeader
-          index="04"
-          label="Projects"
-          title="Security, data engineering & analytics."
-          lead="Start with the Aegis lab for firewall test results or Client Analytics Pipelines for a walkthrough of my consulting work."
-          watermark="Builds"
-        />
-
-        <div className="projects-grid" style={{ marginTop: "clamp(48px, 6vw, 72px)" }}>
-          {projects.map((project, i) => (
-            <Reveal key={project.id} delay={(i % 2) * 0.08} className={project.featured ? "featured-wrap" : undefined}>
-              <article className={`project-card${project.featured ? " featured" : ""}`}>
-                <div className="project-top">
-                  <span>{`№ ${project.index}`}</span>
-                  <span className="year">{project.year}</span>
-                </div>
-
-                <h3>{project.title}</h3>
-                <p className="project-desc">{project.description}</p>
-
-                <div className="project-tags">
-                  {project.tags.map((tag) => (
-                    <span key={tag}>{tag}</span>
+    <section className="showcase">
+      <div className="container showcase-intro">
+        <SectionHeader index="04" label="Projects" wideTitle title="A few things I've built." />
+      </div>
+      {projects.map((project, i) => {
+        const Figure = figures[project.id]
+        return (
+          <article key={project.id} className={project.featured ? "showcase-feature" : undefined}>
+            <div className="container showcase-row">
+              <div>
+                <p className="showcase-label">
+                  <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                  {project.category}
+                </p>
+                <h2>{project.title}</h2>
+                <p className="showcase-description">{project.description}</p>
+                <p className="showcase-tools">{project.tags.join(" · ")}</p>
+                <div className="showcase-links">
+                  {project.caseStudy && (
+                    <Link to={project.caseStudy} aria-label={`Explore case study for ${project.title}`}>
+                      Explore case study <ArrowRight />
+                    </Link>
+                  )}
+                  {project.links?.map(({ href, label }) => (
+                    <a key={href} href={href} target="_blank" rel="noreferrer">
+                      {label} <ArrowUpRight />
+                    </a>
                   ))}
                 </div>
-
-                <div className="project-foot">
-                  {project.caseStudy ? (
-                    <Link to={project.caseStudy} className="project-link" aria-label={`View Case Study for ${project.title}`}>
-                      View Case Study
-                    </Link>
-                  ) : null}
-                  {project.links?.length ? (
-                    project.links.map((item) => (
-                      <a key={item.href} href={item.href} target="_blank" rel="noreferrer" className="project-link">
-                        {item.label}
-                        <ArrowUpRight size={14} />
-                      </a>
-                    ))
-                  ) : project.caseStudy ? null : (
-                    <span className="project-link muted">{project.unpublishedLabel}</span>
-                  )}
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-      </div>
+              </div>
+              <Figure />
+            </div>
+          </article>
+        )
+      })}
     </section>
   )
 }

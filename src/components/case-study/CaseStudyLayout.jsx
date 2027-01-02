@@ -1,7 +1,7 @@
 import { useEffect } from "react"
 import { useLocation } from "react-router-dom"
 
-export default function CaseStudyLayout({ kicker, title, headline, lead, actions, children }) {
+export default function CaseStudyLayout({ kicker, title, headline, lead, actions, children, className = "" }) {
   const location = useLocation()
 
   useEffect(() => {
@@ -13,7 +13,7 @@ export default function CaseStudyLayout({ kicker, title, headline, lead, actions
   }, [location.key])
 
   return (
-    <article className="case-study">
+    <article className={`case-study ${className}`.trim()}>
       <header className="case-study-hero">
         <div className="container">
           {kicker ? <p className="home-kicker">{kicker}</p> : null}

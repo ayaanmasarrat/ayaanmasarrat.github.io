@@ -9,7 +9,9 @@ import About from "./pages/About"
 import Experience from "./pages/Experience"
 import Projects from "./pages/Projects"
 import AegisCaseStudy from "./pages/AegisCaseStudy"
+import ReportingCaseStudy from "./pages/ReportingCaseStudy"
 import ClientAnalyticsCaseStudy from "./pages/ClientAnalyticsCaseStudy"
+import QuasarCaseStudy from "./pages/QuasarCaseStudy"
 import Contact from "./pages/Contact"
 
 function ScrollToTop() {
@@ -77,8 +79,16 @@ function AnimatedRoutes() {
           }
         />
         <Route
+          path="/projects/reporting"
+          element={<Page animate={false}><ReportingCaseStudy /></Page>}
+        />
+        <Route
           path="/projects/client-analytics"
           element={<Page animate={false}><ClientAnalyticsCaseStudy /></Page>}
+        />
+        <Route
+          path="/projects/quasar"
+          element={<Page animate={false}><QuasarCaseStudy /></Page>}
         />
         <Route path="/contact" element={<Page><Contact /></Page>} />
         <Route

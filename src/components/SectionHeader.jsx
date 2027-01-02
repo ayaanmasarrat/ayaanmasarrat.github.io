@@ -1,4 +1,4 @@
-export default function SectionHeader({ index, label, title, lead, watermark }) {
+export default function SectionHeader({ index, label, title, lead, watermark, wideTitle = false }) {
   return (
     <div style={{ position: "relative", zIndex: 1 }}>
       {watermark ? <span className="watermark" aria-hidden="true">{watermark}</span> : null}
@@ -8,7 +8,7 @@ export default function SectionHeader({ index, label, title, lead, watermark }) 
         {label}
       </p>
       {title ? (
-        <h1 className="h-serif" style={{ maxWidth: "22ch" }}>
+        <h1 className="h-serif" style={wideTitle ? { textWrap: "balance" } : { maxWidth: "22ch" }}>
           {title}
         </h1>
       ) : null}

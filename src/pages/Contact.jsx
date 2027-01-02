@@ -1,137 +1,97 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { profile } from "../data/content"
 import SectionHeader from "../components/SectionHeader"
-import Magnetic from "../components/Magnetic"
-import { Reveal } from "../components/Reveal"
 import useResumeAvailable from "../hooks/useResumeAvailable"
-import {
-  ArrowUpRight,
-  CheckIcon,
-  CopyIcon,
-  DownloadIcon,
-  GithubIcon,
-  LinkedinIcon,
-  MailIcon,
-} from "../components/Icons"
+import { ArrowUpRight, CopyIcon, DownloadIcon, MailIcon } from "../components/Icons"
 
-function CopyEmail() {
-  const [copied, setCopied] = useState(false)
+const central = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/Chicago", hour: "numeric", minute: "2-digit", hour12: true,
+})
 
-  const copy = async () => {
+function LocalTime() {
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    const timer = setTimeout(() => setNow(new Date()), 60000 - Date.now() % 60000)
+    return () => clearTimeout(timer)
+  }, [now])
+  const parts = Object.fromEntries(central.formatToParts(now).map(p => [p.type, p.value]))
+  return (
+    <div className="time">
+      <svg width="43" height="43" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="20" />
+        <path d="M22 5v3m17 14h-3M22 39v-3M5 22h3" />
+        <path d="M22 22V13" strokeWidth="2.2" transform={`rotate(${parts.hour * 30 + parts.minute / 2} 22 22)`} />
+        <path d="M22 22V9" transform={`rotate(${parts.minute * 6} 22 22)`} />
+        <circle cx="22" cy="22" r="1.5" fill="currentColor" />
+      </svg>
+      <div>
+        <strong>{profile.location}</strong>
+        <time dateTime={now.toISOString()}>{central.format(now)} · Central Time</time>
+      </div>
+    </div>
+  )
+}
+
+function Email() {
+  const [feedback, setFeedback] = useState("")
+  const address = useRef(null)
+  const timer = useRef(null)
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  async function copy() {
     try {
       await navigator.clipboard.writeText(profile.email)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2200)
+      setFeedback("Email address copied.")
     } catch {
-      window.location.href = `mailto:${profile.email}`
+      if (!address.current) return
+      window.getSelection()?.selectAllChildren(address.current)
+      setFeedback("Email selected. Use your device’s Copy command.")
     }
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setFeedback(""), 4000)
   }
 
   return (
-    <button type="button" className="btn btn-outline" onClick={copy} aria-live="polite">
-      {copied ? <CheckIcon size={15} /> : <CopyIcon size={15} />}
-      {copied ? "Copied to clipboard" : profile.email}
-    </button>
+    <div className="action">
+      <a className="mail" href={`mailto:${profile.email}`}>
+        <MailIcon size={20} /><span ref={address}>{profile.email}</span>
+      </a>
+      <button type="button" id="copy" aria-label="Copy email address" title="Copy email address" onClick={copy}>
+        <CopyIcon size={19} /><span>Copy</span>
+      </button>
+      <div role="status" id="feedback">{feedback}</div>
+    </div>
   )
 }
 
 export default function Contact() {
   const resumeReady = useResumeAvailable()
-
   return (
-    <section className="section">
-      <div className="container">
-        <SectionHeader index="05" label="Contact" watermark="Hello" />
-
-        <div className="contact-head">
-          <Reveal>
-            <h1 className="display" style={{ fontSize: "var(--fs-h1)", maxWidth: "16ch" }}>
-              Let&apos;s talk pipelines, analysis, or <em>infrastructure</em>.
-            </h1>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <p className="lead" style={{ marginTop: 26 }}>
-              I'm always interested in connecting with people working in data engineering, analytics, and infrastructure security.
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.18}>
-            <div className="contact-actions">
-              <Magnetic>
-                <a href={`mailto:${profile.email}`} className="btn btn-solid">
-                  Say Hello
-                  <span className="btn-orb">
-                    <MailIcon size={15} />
-                  </span>
-                </a>
-              </Magnetic>
-              {resumeReady ? (
-                <Magnetic>
-                  <a href={profile.resume} download={profile.resumeFilename} className="btn btn-outline">
-                    Download Resume
-                    <span className="btn-orb">
-                      <DownloadIcon size={14} />
-                    </span>
-                  </a>
-                </Magnetic>
-              ) : null}
-              <CopyEmail />
-            </div>
-          </Reveal>
+    <section className="container contact-page">
+      <div className="grid">
+        <div>
+          <SectionHeader index="05" label="Contact" />
+          <h1>Let’s get in touch.</h1>
+          <p className="intro">Have a question about one of my projects or a role you think I’d be a good fit for? I’d love to hear from you.</p>
+          <Email />
+          <LocalTime />
         </div>
-
-        <div className="contact-links">
-          <Reveal delay={0.05}>
-            <a href={profile.github} target="_blank" rel="noreferrer" className="contact-card">
-              <span className="row">
-                <GithubIcon />
-                <ArrowUpRight size={15} />
-              </span>
-              <h3>GitHub</h3>
-              <p>github.com/ayaanmasarrat</p>
+        <div className="links">
+          <a href={profile.linkedin} target="_blank" rel="noreferrer">
+            <span><b>LinkedIn</b><small>Connect with me</small></span>
+            <ArrowUpRight size={24} />
+          </a>
+          <a href={profile.github} target="_blank" rel="noreferrer">
+            <span><b>GitHub</b><small>Explore my repositories</small></span>
+            <ArrowUpRight size={24} />
+          </a>
+          {resumeReady && (
+            <a href={profile.resume} download={profile.resumeFilename}>
+              <span><b>Download résumé</b><small>PDF · One page</small></span>
+              <DownloadIcon size={24} />
             </a>
-          </Reveal>
-
-          <Reveal delay={0.12}>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="contact-card">
-              <span className="row">
-                <LinkedinIcon />
-                <ArrowUpRight size={15} />
-              </span>
-              <h3>LinkedIn</h3>
-              <p>in/ayaanmasarrat</p>
-            </a>
-          </Reveal>
-
-          <Reveal delay={0.19}>
-            {resumeReady ? (
-              <a href={profile.resume} download={profile.resumeFilename} className="contact-card">
-                <span className="row">
-                  <DownloadIcon />
-                  <ArrowUpRight size={15} />
-                </span>
-                <h3>Resume</h3>
-                <p>{profile.resumeFilename}</p>
-              </a>
-            ) : (
-              <div className="contact-card pending" aria-live="polite">
-                <span className="row">
-                  <DownloadIcon />
-                </span>
-                <h3>Resume</h3>
-                <p>Resume download will be available here.</p>
-              </div>
-            )}
-          </Reveal>
+          )}
         </div>
-
-        <Reveal delay={0.1}>
-          <div className="contact-meta">
-            <span>Based in {profile.location}</span>
-            <span>Open to professional connections</span>
-            <span>{profile.email}</span>
-          </div>
-        </Reveal>
       </div>
     </section>
   )

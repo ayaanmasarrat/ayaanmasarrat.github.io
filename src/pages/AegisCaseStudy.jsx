@@ -10,6 +10,7 @@ import { aegisCaseStudy as study } from "../data/aegisCaseStudy"
 export default function AegisCaseStudy() {
   return (
     <CaseStudyLayout
+      className="aegis-study"
       kicker={study.kicker}
       title={study.title}
       headline={study.headline}
@@ -20,11 +21,12 @@ export default function AegisCaseStudy() {
             View on GitHub
           </a>
           <a href="#architecture">Network architecture</a>
+          <a href="#engineering">Engineering</a>
           <a href="#validation">Validation</a>
         </>
       }
     >
-      <CaseStudySection id="overview" title="Overview">
+      <CaseStudySection id="overview" title="Lab results">
         <p className="case-study-copy">{study.ownershipLead}</p>
         <EvidenceResults
           primary={study.primaryResults}
@@ -91,6 +93,11 @@ export default function AegisCaseStudy() {
             <li key={item}>{item}</li>
           ))}
         </ul>
+      </CaseStudySection>
+
+      <CaseStudySection id="lessons" title="What I learned">
+        <p className="case-study-copy">{study.setup}</p>
+        <p className="case-study-copy">{study.takeaway}</p>
       </CaseStudySection>
 
       <CaseStudySection id="ownership" title="Ownership and resources">

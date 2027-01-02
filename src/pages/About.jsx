@@ -1,84 +1,57 @@
-import { aboutCopy, skillGroups, coursework } from "../data/content"
+import { Link } from "react-router-dom"
+import { aboutCopy, coursework, lookingAhead, outsideWork, toolkit } from "../data/content"
 import SectionHeader from "../components/SectionHeader"
-import { Reveal } from "../components/Reveal"
 import { ArrowRight } from "../components/Icons"
+
+function Paragraphs({ copy }) {
+  return <div className="about-copy">{copy.map((text) => <p key={text}>{text}</p>)}</div>
+}
 
 export default function About() {
   return (
     <section className="section">
       <div className="container">
-        <SectionHeader
-          index="02"
-          label="About"
-          title="Pipelines, analysis, and the systems around them."
-          watermark="About"
-        />
+        <SectionHeader index="02" label="About" title="It started with building PCs." watermark="About" />
 
         <div className="about-grid">
-          <div className="about-sticky">
-            <Reveal>
-              <div className="about-copy">
-                {aboutCopy.map((paragraph, i) => {
-                  if (i === 0) {
-                    const cut = paragraph.indexOf(".")
-                    return (
-                      <p key={i}>
-                        <strong>{paragraph.slice(0, cut + 1)}</strong>
-                        {paragraph.slice(cut + 1)}
-                      </p>
-                    )
-                  }
-                  return <p key={i}>{paragraph}</p>
-                })}
-              </div>
-            </Reveal>
-          </div>
-
-          <div>
-            {skillGroups.map((group, gi) => (
-              <Reveal key={group.title} delay={gi * 0.08} className="skill-group">
-                <h4>{group.title}</h4>
-                <div className="skill-chips">
-                  {group.skills.map((skill) => (
-                    <span className="chip" key={skill}>
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </Reveal>
-            ))}
-
-            <Reveal delay={0.15}>
-              <p className="micro-label" style={{ marginTop: "clamp(40px, 5vw, 56px)", marginBottom: "18px" }}>
-                Relevant Coursework — UT Dallas
-              </p>
-              <ul className="course-list">
-                {coursework.map((course, i) => (
-                  <li className="course-row" key={course}>
-                    <span className="no">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="name">{course}</span>
-                    <ArrowRight size={14} />
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-
-            <Reveal delay={0.2}>
-              <div className="cert-card">
-                <span className="cert-icon">
-                  <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <circle cx="11" cy="9" r="5.5" />
-                    <path d="M8.2 13.8L7 20l4-2.2L15 20l-1.2-6.2" />
-                  </svg>
-                </span>
-                <div>
-                  <h4>Comet Transfer Scholarship</h4>
-                  <p>UT Dallas · after Collin College Roadmap for Information Systems &amp; Technology</p>
-                </div>
-              </div>
-            </Reveal>
-          </div>
+          <Paragraphs copy={aboutCopy} />
+          <section className="about-education">
+            <h2 className="micro-label">Education</h2>
+            <h3>The University of Texas at Dallas</h3>
+            <p>Computer Information Systems &amp; Technology</p>
+            <p>2025 – December 2027 (expected)</p>
+            <p className="about-award">Comet Transfer Scholarship</p>
+            <details>
+              <summary>Relevant coursework at UT Dallas</summary>
+              <ul>{coursework.map((course) => <li key={course}>{course}</li>)}</ul>
+            </details>
+          </section>
         </div>
+
+        <section className="about-block">
+          <h2>Technical toolkit</h2>
+          <p className="about-languages">Programming languages: Python, SQL, R and C</p>
+          <div className="about-tools">
+            {toolkit.map(({ title, work, tools, href, label }, index) => (
+              <section key={title}>
+                <h3><span aria-hidden="true">0{index + 1}</span>{title}</h3>
+                <p>{work}</p>
+                <p className="about-skills">{tools}</p>
+                <Link to={href}>{label}<ArrowRight size={16} /></Link>
+              </section>
+            ))}
+          </div>
+        </section>
+
+        <section className="about-block about-note">
+          <h2>Looking ahead</h2>
+          <Paragraphs copy={lookingAhead} />
+        </section>
+
+        <section className="about-block about-note">
+          <h2>Outside of work</h2>
+          <Paragraphs copy={outsideWork} />
+        </section>
       </div>
     </section>
   )

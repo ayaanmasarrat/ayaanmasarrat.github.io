@@ -1,7 +1,18 @@
+import { Link, useLocation } from "react-router-dom"
 import { profile } from "../data/content"
 
 export default function Footer() {
   const year = new Date().getFullYear()
+
+  const { pathname } = useLocation()
+  if (pathname.replace(/\/$/, "") === "/contact") {
+    return (
+      <footer className="container footer contact-footer">
+        <span>© {year} Ayaan Masarrat</span>
+        <Link to="/projects">← Back to Projects</Link>
+      </footer>
+    )
+  }
 
   return (
     <footer className="footer">

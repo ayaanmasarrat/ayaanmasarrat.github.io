@@ -1,0 +1,389 @@
+.reporting-study {
+  --mint: #93e4d5;
+  --rule: #ccd1da;
+  line-height: 1.65;
+}
+
+.reporting-study .case-study-hero {
+  padding: 116px 0 28px;
+}
+
+.reporting-study .case-study-hero .container,
+.reporting-study section,
+.reporting-study .wrap {
+  width: min(760px,90%);
+  margin: auto;
+}
+
+.reporting-study .case-study-lead {
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.reporting-study .case-study-actions {
+  gap: 0 25px;
+  margin-top: 14px;
+}
+
+.reporting-study a {
+  font-size: 14px;
+  text-underline-offset: 5px;
+}
+
+.reporting-study .flow,
+.reporting-study .switch,
+.reporting-study .demo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.reporting-study small,
+.reporting-study .label,
+.reporting-study .home-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: #53627b;
+}
+
+.reporting-study h1,
+.reporting-study h2,
+.reporting-study h3,
+.reporting-study .big,
+.reporting-study .num {
+  font-family: var(--font-display);
+  font-weight: 450;
+  line-height: 1.12;
+  letter-spacing: -.022em;
+  text-wrap: balance;
+}
+
+.reporting-study .label+h2 {
+  margin-top: 12px;
+}
+
+.reporting-study .demo+.fine {
+  margin-top: 14px;
+}
+
+.reporting-study h1 {
+  font-size: clamp(38px,4.25vw,60px);
+  margin: 16px 0 20px;
+  max-width: 19ch;
+}
+
+.reporting-study h2 {
+  font-size: clamp(28px,3vw,36px);
+  margin-bottom: 17px;
+}
+
+.reporting-study h3 {
+  font-size: 25px;
+  margin: 9px 0 12px;
+}
+
+.reporting-study section,
+.reporting-study .wrap {
+  padding: 48px 0;
+}
+
+.reporting-study section+section {
+  border-top: 1px solid var(--rule);
+}
+
+.reporting-study p+p {
+  margin-top: 14px;
+}
+
+.reporting-study aside {
+  background: var(--navy);
+  color: var(--paper);
+}
+
+.reporting-study aside .wrap {
+  padding: 34px 0;
+}
+
+.reporting-study aside small,
+.reporting-study .pipeline small {
+  color: var(--mint);
+}
+
+.reporting-study .stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  margin-top: 19px;
+}
+
+.reporting-study .stats div+div {
+  border-left: 1px solid #ffffff40;
+  padding-left: 28px;
+}
+
+.reporting-study .stats div {
+  font-size: 14px;
+  color: #d6e3f6;
+}
+
+.reporting-study .big {
+  display: block;
+  color: var(--paper);
+  font-size: 31px;
+  margin-bottom: 7px;
+}
+
+.reporting-study .tools {
+  border-top: 1px solid #ffffff40;
+  padding-top: 18px;
+  margin-top: 24px;
+  color: #d6e3f6;
+  font-size: 14px;
+}
+
+.reporting-study .pipeline {
+  margin-top: 26px;
+  color: var(--paper);
+  padding: 26px;
+  border-radius: 6px;
+  background: linear-gradient(#a3d4ff0e 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#a3d4ff0e 1px,transparent 1px) 0 0/28px 28px,radial-gradient(ellipse at 50% 0%,#1b3e70,#10244a);
+}
+
+.reporting-study button {
+  font: 600 14px var(--font-sans);
+  min-height: 44px;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 4px;
+}
+
+.reporting-study button:focus-visible,
+.reporting-study a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+.reporting-study .flow {
+  margin-bottom: 23px;
+  gap: 4px;
+}
+
+.reporting-study .flow button {
+  flex: 1;
+  border: 1px solid #ffffff42;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  font-weight: 500;
+  padding: 12px 4px;
+}
+
+.reporting-study .flow button:hover {
+  border-color: var(--mint);
+}
+
+.reporting-study .flow button[aria-pressed=true] {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.reporting-study .flow svg {
+  width: 34px;
+  height: 34px;
+  stroke: currentColor;
+  stroke-width: 1.45;
+  fill: none;
+}
+
+.reporting-study .flow span {
+  color: #b6cee9;
+}
+
+.reporting-study .stage {
+  padding-top: 18px;
+  border-top: 1px solid #ffffff38;
+}
+
+.reporting-study .stage p {
+  color: #e0ebfa;
+  font-size: 16px;
+  min-height: 3.3em;
+}
+
+.reporting-study .demo {
+  margin-top: 20px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: white;
+  overflow: hidden;
+}
+
+.reporting-study .demo-header {
+  padding: 14px 20px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.reporting-study .switch {
+  background: #ebf0f6;
+  padding: 3px;
+  border-radius: 5px;
+}
+
+.reporting-study .switch button[aria-pressed=true] {
+  background: var(--navy);
+  color: white;
+}
+
+.reporting-study .switch button:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 1px;
+}
+
+.reporting-study .flow button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 1px;
+}
+
+.reporting-study table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.reporting-study td,
+.reporting-study th {
+  text-align: left;
+  padding: 10px 20px;
+  border-bottom: 1px solid #dce1e9;
+}
+
+.reporting-study th {
+  font-weight: 600;
+  background: var(--navy);
+  color: white;
+  font-size: 13px;
+}
+
+.reporting-study td:last-child,
+.reporting-study th:last-child {
+  text-align: right;
+}
+
+.reporting-study .explanation {
+  font-size: 15px;
+  padding: 16px 20px;
+  background: #eaf2f7;
+}
+
+.reporting-study .fine {
+  font-size: 15px;
+  color: #42516b;
+}
+
+.reporting-study .step {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.reporting-study .num {
+  font-style: italic;
+  font-size: 20px;
+  color: #456386;
+  padding-top: 4px;
+}
+
+.reporting-study .step b {
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .reporting-study {
+    font-size: 16px;
+  }
+
+  .reporting-study .case-study-hero {
+    padding: 100px 0 26px;
+  }
+
+  .reporting-study .case-study-lead {
+    font-size: 16px;
+  }
+
+  .reporting-study .case-study-actions {
+    column-gap: 14px;
+  }
+
+  .reporting-study section,
+  .reporting-study .wrap {
+    padding: 34px 0;
+  }
+
+  .reporting-study .label,
+  .reporting-study .home-kicker {
+    font-size: 10px;
+  }
+
+  .reporting-study .big {
+    font-size: 24px;
+  }
+
+  .reporting-study .stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .reporting-study .stats div,
+  .reporting-study .stats div+div {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border: 0;
+    padding: 0;
+  }
+
+  .reporting-study .big {
+    min-width: 110px;
+    margin: 0;
+  }
+
+  .reporting-study .pipeline {
+    padding: 16px;
+  }
+
+  .reporting-study .flow {
+    display: grid;
+    grid-template-columns: repeat(6,minmax(0,1fr));
+    gap: 8px;
+  }
+
+  .reporting-study .flow button {
+    grid-column: span 2;
+    font-size: 12px;
+  }
+
+  .reporting-study .flow button:nth-last-child(-n+3) {
+    grid-column: span 3;
+  }
+
+  .reporting-study .flow span {
+    display: none;
+  }
+
+  .reporting-study td,
+  .reporting-study th {
+    padding: 10px clamp(5px, 2.8vw, 12px);
+  }
+
+  .reporting-study .demo-header {
+    padding: 12px;
+  }
+}

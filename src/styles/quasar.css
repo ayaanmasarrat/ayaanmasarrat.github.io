@@ -1,0 +1,443 @@
+.quasar-study .overview {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.quasar-study .overview h2 {
+  margin: 9px 0 10px;
+  font-size: clamp(28px,3vw,35px);
+}
+
+.quasar-study .overview p {
+  color: #d6e3f6;
+  font-size: 16px;
+  max-width: 42ch;
+}
+
+.quasar-study .overview svg {
+  width: 40%;
+  flex: none;
+}
+
+.quasar-study .lab {
+  background: radial-gradient(ellipse at 50% 0%,#1c3d70,#10244a);
+  color: var(--paper);
+  border-radius: 7px;
+  margin: 24px 0 14px;
+  overflow: hidden;
+}
+
+.quasar-study .toolbar,
+.quasar-study .modes,
+.quasar-study .setting,
+.quasar-study .output {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.quasar-study .toolbar {
+  padding: 18px 24px;
+  border-bottom: 1px solid #ffffff30;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.quasar-study .lab small {
+  color: var(--mint);
+  font-size: 10px;
+}
+
+.quasar-study .modes {
+  border: 1px solid #ffffff52;
+  padding: 3px;
+  border-radius: 6px;
+}
+
+.quasar-study .modes button {
+  min-width: 92px;
+}
+
+.quasar-study .modes button[aria-pressed=true] {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.quasar-study .modes button:hover:not([aria-pressed=true]) {
+  background: #ffffff16;
+}
+
+.quasar-study .modes button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 1px;
+}
+
+.quasar-study .canvas {
+  padding: 26px 24px 20px;
+  background-image: linear-gradient(#ccecff0a 1px,transparent 1px),linear-gradient(90deg,#ccecff0a 1px,transparent 1px);
+  background-size: 24px 24px;
+}
+
+.quasar-study .readout {
+  font-size: 15px;
+  line-height: 1.6;
+  border-top: 1px solid #ffffff30;
+  padding: 18px 24px;
+  background: #0b1f42;
+  color: #deebff;
+}
+
+.quasar-study .readout strong {
+  color: var(--mint);
+}
+
+.quasar-study code {
+  font:  .94em Consolas,monospace;
+}
+
+.quasar-study .overview svg {
+  width: 43%;
+}
+
+.quasar-study .overview p {
+  max-width: 38ch;
+}
+
+.quasar-study .lab {
+  --accent: var(--mint);
+}
+
+.quasar-study .lab.invalid {
+  --accent: #ffc697;
+}
+
+.quasar-study .lab .modes button {
+  min-width: 76px;
+  font: 600 16px Consolas,monospace;
+}
+
+.quasar-study .canvas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.quasar-study .sample {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #ffffff36;
+  border-radius: 4px;
+}
+
+.quasar-study .sample svg {
+  width: 100%;
+  display: block;
+}
+
+.quasar-study .results {
+  display: grid;
+  gap: 13px;
+}
+
+.quasar-study .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #ffffff40;
+  padding-top: 12px;
+  font-size: 15px;
+}
+
+.quasar-study .row b {
+  color: var(--mint);
+  font-size: 14px;
+}
+
+.quasar-study .row b[data-pass=false] {
+  color: #ffc697;
+}
+
+.quasar-study .value {
+  font: 450 34px Fraunces,Georgia,serif;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+
+.quasar-study .readout {
+  min-height: 90px;
+}
+
+.quasar-study .readout strong {
+  color: var(--accent);
+}
+
+.quasar-study .lab+.fine {
+  font-size: 14px;
+}
+
+.quasar-study .path {
+  margin: 24px 0;
+  border-block: 1px solid var(--rule);
+}
+
+.quasar-study .route {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 25px;
+  align-items: center;
+  padding: 21px 0;
+}
+
+.quasar-study .route+.route {
+  border-top: 1px solid var(--rule);
+}
+
+.quasar-study .route h3 {
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+
+.quasar-study .route svg {
+  width: 100%;
+  display: block;
+}
+
+.quasar-study .route p {
+  font-size: 16px;
+}
+
+.quasar-study .evidence a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 58px;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.quasar-study .evidence a:hover {
+  text-decoration: underline;
+}
+
+.quasar-study .evidence code {
+  font-size: 13px;
+  color: #455e7c;
+  white-space: nowrap;
+}
+
+.quasar-study .evidence a:last-child {
+  border: 0;
+}
+
+.quasar-study a:focus-visible {
+  outline: 2px solid currentColor;
+}
+
+@media(max-width:650px){
+  .quasar-study .overview {
+    display: block;
+  }
+
+  .quasar-study .overview svg {
+    width: 100%;
+    max-width: 320px;
+    display: block;
+    margin: 12px auto 0;
+  }
+
+  .quasar-study .toolbar {
+    justify-content: center;
+    padding: 14px;
+  }
+
+  .quasar-study .modes {
+    width: 100%;
+  }
+
+  .quasar-study .lab .modes button {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .quasar-study .canvas {
+    display: block;
+    padding: 16px;
+  }
+
+  .quasar-study .sample {
+    max-width: 320px;
+    margin: 0 auto 16px;
+  }
+
+  .quasar-study .results {
+    gap: 10px;
+  }
+
+  .quasar-study .value {
+    font-size: 27px;
+  }
+
+  .quasar-study .readout {
+    padding: 16px;
+  }
+
+  .quasar-study .route {
+    display: block;
+  }
+
+  .quasar-study .route svg {
+    max-width: 200px;
+    margin: 0 auto 18px;
+  }
+
+  .quasar-study .evidence a {
+    font-size: 14px;
+  }
+
+  .quasar-study .case-study-actions {
+    column-gap: 17px;
+  }
+
+  .quasar-study .tools {
+    font-size: 13px;
+  }
+
+}
+
+.quasar-study h1 {
+  max-width: 23ch;
+}
+
+.quasar-study #integration h2 {
+  margin-top: 10px;
+}
+
+.quasar-study .bridge {
+  background: #10244a;
+  color: var(--paper);
+  margin: 24px 0 16px;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.quasar-study .bridge .toolbar {
+  padding: 15px 22px;
+}
+
+.quasar-study .bridge small {
+  color: var(--mint);
+}
+
+.quasar-study .bridge .modes button {
+  min-width: 0;
+  padding: 9px 12px;
+}
+
+.quasar-study .systems {
+  display: grid;
+  grid-template-columns: 1fr 32px 1fr 32px 1fr;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  padding: 30px 15px 24px;
+  background-color: #142e57;
+}
+
+.quasar-study .systems svg {
+  width: 100%;
+  max-width: 148px;
+  display: block;
+  margin: auto;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.quasar-study .systems div {
+  color: #c0d4f1;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.quasar-study .systems div.active {
+  color: var(--mint);
+}
+
+.quasar-study .systems span {
+  color: #aac5e6;
+  font-size: 25px;
+}
+
+.quasar-study .bridge .readout {
+  min-height: 154px;
+}
+
+.quasar-study .bridge h3 {
+  color: var(--mint);
+  font-size: 23px;
+  margin: 0 0 8px;
+}
+
+.quasar-study #integration .fine {
+  margin: 0 0 18px;
+}
+
+.quasar-study #rollout {
+  display: block;
+  font-size: 14px;
+  margin-top: 16px;
+}
+
+@media(max-width:650px){
+  .quasar-study .bridge .toolbar {
+    justify-content: center;
+    padding: 14px;
+  }
+
+  .quasar-study .bridge .modes {
+    width: 100%;
+  }
+
+  .quasar-study .bridge .modes button {
+    flex: 1;
+    padding: 8px 3px;
+    font-size: 13px;
+  }
+
+  .quasar-study .systems {
+    grid-template-columns: 1fr 15px 1fr 15px 1fr;
+    gap: 1px;
+    padding: 17px 5px;
+  }
+
+  .quasar-study .systems div {
+    font-size: 12px;
+  }
+
+  .quasar-study .systems span {
+    font-size: 16px;
+  }
+
+  .quasar-study .bridge .readout {
+    min-height: 210px;
+  }
+
+}
+
+.quasar-study section a {
+  text-decoration: underline;
+}
+
+.quasar-study section:last-of-type a {
+  display: inline-block;
+  margin-top: 14px;
+}

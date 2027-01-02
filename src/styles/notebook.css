@@ -1,0 +1,251 @@
+.notebook-study .overview {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.notebook-study .overview h2 {
+  margin: 9px 0 10px;
+  font-size: clamp(28px,3vw,35px);
+}
+
+.notebook-study .overview p {
+  color: #d6e3f6;
+  font-size: 16px;
+  max-width: 42ch;
+}
+
+.notebook-study .overview svg {
+  width: 40%;
+  flex: none;
+}
+
+.notebook-study .lab {
+  background: radial-gradient(ellipse at 50% 0%,#1c3d70,#10244a);
+  color: var(--paper);
+  border-radius: 7px;
+  margin: 24px 0 14px;
+  overflow: hidden;
+}
+
+.notebook-study .toolbar, .notebook-study .modes, .notebook-study .setting, .notebook-study .output {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.notebook-study .toolbar {
+  padding: 18px 24px;
+  border-bottom: 1px solid #ffffff30;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.notebook-study .lab small {
+  color: var(--mint);
+  font-size: 10px;
+}
+
+.notebook-study .modes {
+  border: 1px solid #ffffff52;
+  padding: 3px;
+  border-radius: 6px;
+}
+
+.notebook-study .modes button {
+  min-width: 92px;
+}
+
+.notebook-study .modes button[aria-pressed=true] {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.notebook-study .modes button:hover:not([aria-pressed=true]) {
+  background: #ffffff16;
+}
+
+.notebook-study .modes button:focus-visible, .notebook-study select:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 1px;
+}
+
+.notebook-study .canvas {
+  padding: 26px 24px 20px;
+  background-image: linear-gradient(#ccecff0a 1px,transparent 1px),linear-gradient(90deg,#ccecff0a 1px,transparent 1px);
+  background-size: 24px 24px;
+}
+
+.notebook-study .pair {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 22px;
+}
+
+.notebook-study .setting {
+  background: #102346;
+  border: 1px solid #7395ba;
+  border-radius: 5px;
+  padding: 3px 12px;
+  font: 14px Consolas,monospace;
+  color: #d0deef;
+  gap: 4px;
+}
+
+.notebook-study select {
+  cursor: pointer;
+  border: 0;
+  border-bottom: 1px solid #93e4d568;
+  background: #102346;
+  color: var(--mint);
+  font: 600 14px Inter,Arial,sans-serif;
+  min-height: 44px;
+  padding: 0 4px;
+}
+
+.notebook-study .shared .setting {
+  margin: auto;
+  width: 48%;
+}
+
+.notebook-study .wires {
+  display: block;
+  width: 100%;
+  height: 40px;
+  stroke: var(--mint);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.notebook-study .output {
+  align-items: flex-start;
+  flex-direction: column;
+  padding: 16px 18px 10px;
+  background: #0f2347;
+  border: 1px solid #ffffff45;
+  border-radius: 5px;
+}
+
+.notebook-study .output h3 {
+  font: 500 16px/1.5 Inter,Arial,sans-serif;
+  margin: 0;
+}
+
+.notebook-study .output svg {
+  width: 100%;
+  display: block;
+  margin-top: 6px;
+}
+
+.notebook-study .output text {
+  font: 13px Inter,Arial,sans-serif;
+  fill: #dae9fb;
+}
+
+.notebook-study .output rect {
+  transition: height .32s ease,y .32s ease;
+}
+
+.notebook-study .readout {
+  font-size: 15px;
+  line-height: 1.6;
+  border-top: 1px solid #ffffff30;
+  padding: 18px 24px;
+  background: #0b1f42;
+  color: #deebff;
+}
+
+.notebook-study .readout strong {
+  color: var(--mint);
+}
+
+.notebook-study .step:last-child {
+  margin-bottom: 0;
+}
+
+@media(max-width:650px){
+.notebook-study .overview {
+  display: block;
+}
+
+.notebook-study .overview svg {
+  width: 100%;
+  max-width: 285px;
+  display: block;
+  margin: 18px auto 0;
+}
+
+.notebook-study .toolbar {
+  padding: 14px;
+  justify-content: center;
+}
+
+.notebook-study .modes {
+  width: 100%;
+}
+
+.notebook-study .modes button {
+  flex: 1;
+  min-width: 0;
+}
+
+.notebook-study .canvas {
+  padding: 18px 10px 14px;
+}
+
+.notebook-study .pair {
+  gap: 8px;
+}
+
+.notebook-study .setting {
+  flex-direction: column;
+  padding: 5px 2px 2px;
+  font-size: 12px;
+}
+
+.notebook-study .shared .setting {
+  width: 85%;
+  flex-direction: row;
+  justify-content: center;
+  gap: 10px;
+}
+
+.notebook-study .output {
+  padding: 10px 4px 6px;
+}
+
+.notebook-study .output h3 {
+  font-size: 13px;
+  text-align: center;
+  width: 100%;
+}
+
+.notebook-study .output text {
+  font-size: 19px;
+}
+
+.notebook-study .readout {
+  padding: 14px;
+  font-size: 14px;
+}
+
+.notebook-study .wires {
+  height: 28px;
+}
+
+.notebook-study .tools {
+  font-size: 13px;
+}
+
+.notebook-study .step {
+  grid-template-columns: 28px 1fr;
+}
+
+}
+@media(prefers-reduced-motion:reduce){
+.notebook-study .output rect {
+  transition: none;
+}
+
+}

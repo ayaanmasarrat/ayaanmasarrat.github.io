@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import {
   aegisFeature,
@@ -7,25 +8,77 @@ import {
   profile,
 } from "../data/content"
 
+function PolicyDetails() {
+  const [desktop, setDesktop] = useState(() => window.matchMedia("(min-width: 861px)").matches)
+  const [expanded, setExpanded] = useState(false)
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 861px)")
+    const sync = () => setDesktop(media.matches)
+    media.addEventListener("change", sync)
+    return () => media.removeEventListener("change", sync)
+  }, [])
+
+  return (
+    <div className="home-policy">
+      {!desktop && (
+        <button type="button" aria-controls="policy-grid" aria-expanded={expanded}
+          onClick={() => setExpanded(value => !value)}>
+          {expanded ? "Hide" : "View"} firewall policy
+          <span aria-hidden="true">{expanded ? "−" : "+"}</span>
+        </button>
+      )}
+      <div id="policy-grid" className="home-table-wrap" hidden={!desktop && !expanded}>
+        <table className="policy-table">
+          <caption>{aegisFeature.tableCaption}</caption>
+          <thead>
+            <tr>
+              <th scope="col">From</th>
+              <th scope="col">To</th>
+              <th scope="col">New TCP/443 connection</th>
+            </tr>
+          </thead>
+          <tbody>
+            {aegisFeature.policy.map((row) => (
+              <tr
+                key={`${row.from}-${row.to}`}
+                className={row.verdict === "Allow" ? "policy-allow" : "policy-deny"}
+              >
+                <td>{row.from}</td>
+                <td>{row.to}</td>
+                <td>{row.verdict}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="home-feature-note">{aegisFeature.tableNote}</p>
+        <p className="home-feature-note">{aegisFeature.returnTraffic}</p>
+      </div>
+    </div>
+  )
+}
+
 export default function Home() {
   return (
     <>
       <section className="home-hero">
         <div className="container home-hero-inner">
-          <h1>{homeHero.positioning}</h1>
+          <h1>{homeHero.greeting}</h1>
+          <div className="home-intro">
+            <p className="goal">{homeHero.goal}</p>
+            <p>{homeHero.roles}</p>
+          </div>
           <p className="home-hero-meta">
-            {homeHero.education}
-            <span aria-hidden="true"> · </span>
             {homeHero.graduation}
             <span aria-hidden="true"> · </span>
             {profile.location}
           </p>
           <div className="home-hero-actions">
             <a className="home-btn home-btn-solid" href={profile.resume} target="_blank" rel="noreferrer">
-              View Resume
+              View résumé
             </a>
             <a className="home-btn home-btn-outline" href="#featured-work">
-              Explore My Work
+              Explore my work
             </a>
           </div>
         </div>
@@ -34,9 +87,10 @@ export default function Home() {
       <section className="home-feature-section" id="featured-work" aria-labelledby="aegis-heading">
         <div className="container home-feature">
           <div className="home-feature-copy">
-            <p className="home-kicker">Featured project</p>
+            <p className="home-kicker">Featured project &nbsp; / &nbsp; Aegis</p>
             <h2 id="aegis-heading">{aegisFeature.title}</h2>
             <p>{aegisFeature.summary}</p>
+            <p>{aegisFeature.example}</p>
             <div className="home-results">
               {aegisFeature.results.map((item) => (
                 <p key={item.value}>
@@ -45,40 +99,16 @@ export default function Home() {
                 </p>
               ))}
             </div>
+            <p className="home-feature-note">{aegisFeature.ownership}</p>
             <div className="home-inline-links">
-              <Link to="/projects/aegis">View Case Study</Link>
+              <Link to="/projects/aegis">Explore Aegis</Link>
               <a href={aegisFeature.repo} target="_blank" rel="noreferrer">
-                View on GitHub
+                View on GitHub ↗
               </a>
             </div>
           </div>
 
-          <div className="home-table-wrap">
-            <table className="policy-table">
-              <caption>{aegisFeature.tableCaption}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">From</th>
-                  <th scope="col">To</th>
-                  <th scope="col">New TCP/443 connection</th>
-                </tr>
-              </thead>
-              <tbody>
-                {aegisFeature.policy.map((row) => (
-                  <tr
-                    key={`${row.from}-${row.to}`}
-                    className={row.verdict === "Allow" ? "policy-allow" : "policy-deny"}
-                  >
-                    <td>{row.from}</td>
-                    <td>{row.to}</td>
-                    <td>{row.verdict}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className="home-feature-note">{aegisFeature.tableNote}</p>
-            <p className="home-feature-note">{aegisFeature.returnTraffic}</p>
-          </div>
+          <PolicyDetails />
         </div>
       </section>
 
@@ -93,21 +123,17 @@ export default function Home() {
                   <p className="home-tags">{project.tags.join(" · ")}</p>
                 </div>
                 <div>
-                  {project.statements.map((statement) => (
-                    <p key={statement}>{statement}</p>
-                  ))}
-                  {project.caseStudy || project.links.length ? (
-                    <div className="home-inline-links">
-                      {project.caseStudy ? (
-                        <Link to={project.caseStudy}>View analytics case study</Link>
-                      ) : null}
-                      {project.links.map((item) => (
-                        <a key={item.href} href={item.href} target="_blank" rel="noreferrer">
-                          {item.label}
-                        </a>
-                      ))}
-                    </div>
-                  ) : null}
+                  <p>{project.summary}</p>
+                  <div className="home-inline-links">
+                    {project.studies.map(({ href, label }) => (
+                      <Link key={href} to={href}>{label}</Link>
+                    ))}
+                    {project.links?.map(({ href, label }) => (
+                      <a key={href} href={href} target="_blank" rel="noreferrer">
+                        {label} ↗
+                      </a>
+                    ))}
+                  </div>
                 </div>
               </article>
             ))}
